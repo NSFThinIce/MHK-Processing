@@ -11,7 +11,8 @@ library(readr) # Reads data
 library(dplyr) # Splits data
 
 #Which KOr export file are you working with - change it here####
-kor_export_file<-"KorExport_2026_05_11_to_2026_08_06.csv"
+kor_export_file<-"KorExport_2026_08_07_to_2026_12_01.csv"
+year<-2026
 
 # Adds a list of global variables into the current environment from 00_Globals.r
 # This portion of the code assumes that you are in the root of the repository
