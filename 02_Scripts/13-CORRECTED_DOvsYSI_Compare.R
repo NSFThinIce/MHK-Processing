@@ -55,7 +55,11 @@ for(day.index in 1:length(unique_dates)){
   #*suppress the read in messages####
   temp.Hach<-read_csv(all_files$file_Hach[day.index], show_col_types = FALSE)%>%
     dplyr::select(Date,Depth_m,temp_degC,doConcentration_mgpL,doSaturation_percent)%>%
-    rename_with(~ paste0(., "_Hach"), .cols = temp_degC:doSaturation_percent)
+    rename_with(~ paste0(., "_Hach"), .cols = temp_degC:doSaturation_percent)%>%
+    mutate(temp_degC_Hach=as.numeric(temp_degC_Hach),
+           doConcentration_mgpL_Hach=as.numeric(doConcentration_mgpL_Hach),
+           doSaturation_percent_Hach=as.numeric(doSaturation_percent_Hach)
+           )
   temp.YSI<-read_csv(all_files$file_YSI[day.index], show_col_types = FALSE)%>%
     mutate(Date=mdy(Date))%>% #gotta get the date in the correct format
     dplyr::select(Date,Depth_m,temp_degC,doConcentration_mgpL,doSaturation_percent)%>%

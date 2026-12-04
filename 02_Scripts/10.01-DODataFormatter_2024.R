@@ -7,7 +7,7 @@ library(dplyr) # Splits data
 library(tidyverse)
 
 #Which KOr export file are you working with - change it here####
-Do_profile<-"MHK_2024_DOSensor.csv"
+Do_profile<-"Minnewaska_FieldData2026.csv"
 
 # Adds a list of global variables into the current environment from 00_Globals.r
 # This portion of the code assumes that you are in the root of the repository
@@ -58,7 +58,7 @@ DO_FORMATTED_DATA_DIR <- file.path(MOHONK_DATA_DIR, "DOSensor", "DO_correct_form
 # This is the path to the exported Kor file
 DO_file_path <- DO_UNFORMATTED_DATA_ALL
 
-lakeID=substr(Do_profile,1,3)
+lakeID="MHK"
 
 
 ## Guess the encoding of the file so that it can be read properly by R
@@ -124,7 +124,7 @@ create_file_name <- function (lakeID,date, error_appended = "") {
 
 ## Now, it's time to export all of the data in the correct format!
 # for each dataframe in the split_data dataframe, do
-##data.index <- 1
+##data.index <- 44
 for (data.index in 1:length(split_data)) {
   #Split out the single data frame####
   DO.df <- split_data[[data.index]]
@@ -133,8 +133,8 @@ for (data.index in 1:length(split_data)) {
   # Create a data frame with the headings of the formatted csv
   formatted_data <- DO.df %>%
     dplyr::select(
-      Date  = starts_with("collect"),
-      temp_degC  = starts_with("Temp_C"),
+      Date  = starts_with("collect_date"),
+      temp_degC  = starts_with("Temp_C_DOProbe"),
       doConcentration_mgpL = starts_with("DO_mg"),
       doSaturation_percent = starts_with("DO_Sat"), 
       Depth_m= "Depth_m") %>% 

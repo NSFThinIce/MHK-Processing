@@ -36,7 +36,7 @@ ysi_df <- tibble(file = YSI_profiles,
                  type = "YSI")
 
 
-#Debug date.index<-2
+#Debug date.index<-47
 for(date.index in 1:nrow(ysi_df)){
   
   # files for that date
@@ -60,10 +60,13 @@ for(date.index in 1:nrow(ysi_df)){
   date_as_string <- paste(year, month, day, sep = "-")
   
   
-  
+  #Get in the lines to remove
   remove_df <- lines_remove %>%
                 filter(Date == date_as_string)
   
+  #Check if the entire profile needs to be removed####
+  remove_profile="NO"
+  if(nrow(remove_df)==0){}else{if(!is.na(remove_df$Notes)&remove_df$Notes=="REMOVE PROFILE"){remove_profile="YES"}}
 
   temp.YSI.cleaned <- todays_files %>%
     filter(date == date) %>%     # select row based on date
@@ -102,13 +105,17 @@ for(date.index in 1:nrow(ysi_df)){
  
 # write CSV 
  
-FORMATTED_DATA_DIR <- file.path("01_Data", "MHK_Data", "Exo1Sonde", "Cleaned_data", year)
+FORMATTED_DATA_DIR <- file.path("01_Data", "MHK_Data", "EXO1Sonde", "Cleaned_data", year)
  
 newfilename<-paste(str_extract(substr(todays_files$file,1,nchar(todays_files$file)-4), "[^/]+$"),"_clean.csv",sep="")
   
 current_file_to_save <- file.path(FORMATTED_DATA_DIR,newfilename)
-
-  write_csv(x=temp.YSI.cleaned,file=paste0(current_file_to_save))
+  
+  #Only write it out if the remove profile is no
+  if(remove_profile=="NO"){
+    write_csv(x=temp.YSI.cleaned,file=paste0(current_file_to_save))  
+  }
+  
 }
 
 

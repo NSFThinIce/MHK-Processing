@@ -6,6 +6,8 @@ library(readr) # Reads data
 library(dplyr) # Splits data
 library(tidyverse)
 
+year<-2026
+
 #Which KOr export file are you working with - change it here####
 Do_profile<-"Minnewaska_FieldData2026.csv"
 
